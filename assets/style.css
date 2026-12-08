@@ -17,3 +17,26 @@ body{font-family:'Segoe UI',Arial,system-ui,sans-serif;overflow-x:clip}h1,h2,h3,
 @media(prefers-reduced-motion:reduce){.btn,.cover,.catgrid .card,.sample-button img{transition:none;transform:none!important}}
 
 @media(max-width:760px){header.top .wrap{flex-wrap:nowrap;justify-content:space-between;gap:12px}.top .brand{font-size:15px;max-width:145px;line-height:1.25;gap:8px}.top .brand:before{font-size:24px}.top .langs{gap:0;flex-shrink:0}.top .langs a{padding:8px 6px;font-size:14px}}@media(max-width:360px){.top .brand{max-width:118px}header.top .wrap{gap:8px}}
+
+
+/* experience20261208 */
+.language-picker{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.language-picker select{font:600 14px/1.4 system-ui,sans-serif;min-height:44px;max-width:148px;border:1px solid #ffffff65;border-radius:9px;padding:10px 28px 10px 12px;background:var(--deep,#17342b);color:#fff;cursor:pointer;color-scheme:dark}
+.language-picker select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@keyframes enter-soft{from{opacity:.3;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .hero>div:first-child{animation:enter-soft .65s ease-out both}
+ .cover-stage{animation:enter-soft .85s .12s ease-out both}
+ .reveal-ready{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+ .reveal-ready.is-visible{opacity:1;transform:none}
+ .journey-card,.card{transition:transform .25s ease,box-shadow .25s ease}
+ .journey-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #00000012}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.reveal-ready{opacity:1;transform:none}}
+@media(max-width:360px){.language-picker select{max-width:132px;font-size:13px}}
+
+/* pasta visual20261208 */
+.culinary-visual{padding:0;overflow:hidden;max-width:580px;transform:none}
+.culinary-visual>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+.culinary-visual .stage-caption{display:block;margin:0;padding:16px 20px;font-size:12px;line-height:1.5}
+.culinary-visual .stage-caption:before{display:none}

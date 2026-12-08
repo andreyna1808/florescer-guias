@@ -22,3 +22,50 @@ if(d){d.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preven
  dialog.addEventListener('keydown',event=>{if(!dialog.open)return;if(event.key==='ArrowLeft'){event.preventDefault();show(index-1);}else if(event.key==='ArrowRight'){event.preventDefault();show(index+1);}else if(event.key==='Home'){event.preventDefault();show(0);}else if(event.key==='End'){event.preventDefault();show(samples.length-1);}});
  show(0);
 })();
+
+
+/* experience20261208: use only editions already linked on this page. */
+(()=>{
+ const nav=document.querySelector('.langs');
+ if(nav){
+  const names={pt:'Português',en:'English',es:'Español',fr:'Français',it:'Italiano'};
+  const current=(document.documentElement.lang||'pt').slice(0,2).toLowerCase();
+  const choices=new Map();
+  nav.querySelectorAll('a[href]').forEach(a=>{
+   const url=new URL(a.href,location.href);
+   const code=(a.hreflang||url.pathname.match(/\/(pt|en|es|fr|it)(?:\/|$)/)?.[1]||a.textContent.trim().toLowerCase()).slice(0,2);
+   if(names[code]&&url.origin===location.origin)choices.set(code,url);
+  });
+  if(choices.size>1){
+   const storageKey='florescer-atelie-language-v1';
+   let saved=null,seen=false;
+   try{saved=localStorage.getItem(storageKey);seen=sessionStorage.getItem(storageKey)==='1'}catch{}
+   const forward=(code,manual=false)=>{
+    const target=new URL(choices.get(code));
+    // Carry campaign attribution, never replace the edition's checkout in-place.
+    for(const [k,v] of new URLSearchParams(location.search))if(/^(utm_[a-z_]+|src|sck)$/i.test(k))target.searchParams.set(k,v);
+    if(manual)target.searchParams.set('lang',code);
+    if(target.pathname!==location.pathname){location.replace(target.href);return true}return false;
+   };
+   const label=document.createElement('label');label.className='language-picker';
+   const select=document.createElement('select');
+   select.setAttribute('aria-label',({pt:'Idioma do produto',en:'Product language',es:'Idioma del producto',fr:'Langue du produit',it:'Lingua del prodotto'})[current]||'Language');
+   for(const [code] of choices){const o=document.createElement('option');o.value=code;o.textContent=names[code];o.selected=code===current;select.append(o)}
+   select.addEventListener('change',()=>{try{localStorage.setItem(storageKey,select.value);sessionStorage.setItem(storageKey,'1')}catch{}forward(select.value,true)});
+   label.append(select);nav.replaceWith(label);
+   // Honour a manual choice; detect browser preference once per visit, with no loop.
+   if(!seen&&new URLSearchParams(location.search).get('lang')!==current){
+    try{sessionStorage.setItem(storageKey,'1')}catch{}
+    const preferred=choices.has(saved)?saved:(navigator.languages||[navigator.language]).map(l=>l.slice(0,2).toLowerCase()).find(l=>choices.has(l));
+    if(preferred&&preferred!==current)forward(preferred);
+   }
+  }
+ }
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.06});
+  const blocks=[...document.querySelectorAll('.section-heading,.journey-card,.benefits .check,.offer-panel')];
+  blocks.forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)});
+  // Content stays available even if browser observation stops working.
+  setTimeout(()=>blocks.forEach(el=>el.classList.add('is-visible')),4000);
+ }
+})();
