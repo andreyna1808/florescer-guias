@@ -69,3 +69,15 @@ if(d){d.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preven
   setTimeout(()=>blocks.forEach(el=>el.classList.add('is-visible')),4000);
  }
 })();
+(()=>{
+ /* tracking20261209: pass the visit origin (src/sck/utm or referrer) to the Hotmart checkout so each sale shows its channel. */
+ try{
+  const q=new URLSearchParams(location.search),key='florescer-src-v1';
+  let src=q.get('src')||q.get('utm_source');
+  if(!src){const r=(document.referrer||'').toLowerCase();if(r&&!r.includes(location.hostname)){src=/pinterest|pin\.it/.test(r)?'pinterest':/instagram/.test(r)?'instagram':/facebook|fb\.com|fb\.me/.test(r)?'facebook':/google\./.test(r)?'google':/bing\./.test(r)?'bing':/hotmart/.test(r)?'hotmart':/whatsapp|wa\.me/.test(r)?'whatsapp':'ref-'+r.replace(/^https?:\/\//,'').split('/')[0].replace(/[^a-z0-9.-]/g,'').slice(0,30)}}
+  if(src){src=src.replace(/[^\w.-]/g,'').slice(0,60);try{sessionStorage.setItem(key,src)}catch{}}else{try{src=sessionStorage.getItem(key)}catch{}}
+  if(!src)src='direto';
+  const sck=q.get('sck');
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(a=>{const u=new URL(a.href);if(!u.searchParams.has('src'))u.searchParams.set('src',src);if(sck&&!u.searchParams.has('sck'))u.searchParams.set('sck',sck);a.href=u.href});
+ }catch{}
+})();
